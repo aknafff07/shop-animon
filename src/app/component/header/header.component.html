@@ -1,0 +1,29 @@
+<section>
+    <header>
+        <div class="circle"></div>
+        <a href="#" class="logo">Shop<span>Animon</span></a>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <!-- <p>Sing up</p> -->
+        <button routerLink="cart">
+            <img src="assets/krjg.png" width="30px" alt="">
+            <div>{{totalItem}}</div>
+        </button>
+    </header>
+</section>
+
+<div id="search-container">
+    <input
+    [(ngModel)]="searchTerm"
+    (keyup)="search($event)"
+      type="search"
+      id="search-input"
+      placeholder="Search product name here.."
+      />
+    <button id="search">Search</button>
+  </div>

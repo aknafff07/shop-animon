@@ -1,0 +1,40 @@
+<div class="box">
+    <div id="buttons">
+      <button class="filter-btn" data-id="all" (click)="filter('')">ALL</button>
+      <button class="filter-btn" data-id="smartphones" (click)="filter('smartphones')">
+        SMARTPHONES
+      </button>
+      <button class="filter-btn" data-id="laptops" (click)="filter('laptops')">
+        LAPTOPS
+      </button>
+      <button class="filter-btn" data-id="fragrances" (click)="filter('fragrances')">
+        FRAGRANCES
+      </button>
+      <button class="filter-btn" data-id="skincare" (click)="filter('skincare')">
+        SKINCARE
+      </button>
+      <button class="filter-btn" data-id="groceries" (click)="filter('groceries')">
+          GROCERIES
+        </button>
+        <button class="filter-btn" data-id="home-decoration" (click)="filter('home-decoration')">
+          HOME-DECORATION
+        </button>
+    </div>
+    <div id="product"></div>
+  </div>
+
+  <div class="products">
+  <ng-container *ngFor="let item of filterCategory | filter:searchKey:'title'">
+    <div class="card">
+        <img src="{{item.thumbnail}}" class="image" width="100%">
+        <h1 class="judul">{{item.title}}</h1>
+        <div class="container">
+        <p class="opsi">{{item.description}}</p>
+        <p class="quality">{{item.brand}}</p>
+        <h3 class="rating">Price: ${{item.price}}</h3>
+        </div>
+        <button (click)=addtocart(item)>Add to Cart</button>
+        </div>
+  </ng-container>
+</div>
+  
